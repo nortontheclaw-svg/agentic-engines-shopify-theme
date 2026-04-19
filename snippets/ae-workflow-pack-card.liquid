@@ -1,0 +1,45 @@
+{% liquid
+  assign workflow_product = product
+  if workflow_product == blank and block.settings.product_handle != blank
+    assign workflow_product = all_products[block.settings.product_handle]
+  endif
+%}
+<div class="ae-workflow-card">
+  <p class="ae-workflow-card__eyebrow">{{ block.settings.positioning | escape }}</p>
+  <h3 class="ae-workflow-card__title">{{ block.settings.title | escape }}</h3>
+  {% if block.settings.summary != blank %}
+    <p class="ae-workflow-card__summary">{{ block.settings.summary }}</p>
+  {% endif %}
+
+  <div class="ae-product-categories__meta">
+    {% render 'ae-price-badge',
+      product: workflow_product,
+      price_label: block.settings.price_label,
+      compare_label: block.settings.compare_price_label
+    %}
+    {% render 'ae-proof-chip', text: block.settings.outcome_chip %}
+  </div>
+
+  <ul class="ae-workflow-card__bullets" role="list">
+    {% if block.settings.bullet_1 != blank %}
+      <li>{{ block.settings.bullet_1 }}</li>
+    {% endif %}
+    {% if block.settings.bullet_2 != blank %}
+      <li>{{ block.settings.bullet_2 }}</li>
+    {% endif %}
+    {% if block.settings.bullet_3 != blank %}
+      <li>{{ block.settings.bullet_3 }}</li>
+    {% endif %}
+  </ul>
+
+  <div class="ae-workflow-card__actions">
+    {% render 'ae-product-form',
+      product: workflow_product,
+      product_handle: block.settings.product_handle,
+      section_id: section.id,
+      suffix: block.id,
+      label: block.settings.button_label,
+      fallback_note: 'Assign this Workflow Pack product in the section block settings.'
+    %}
+  </div>
+</div>

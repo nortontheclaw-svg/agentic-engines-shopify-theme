@@ -1,0 +1,27 @@
+{% liquid
+  assign button_tag = button_tag | default: 'a'
+  assign button_type = button_type | default: 'button'
+  assign button_class = 'ae-button-paper'
+  if style == 'secondary'
+    assign button_class = button_class | append: ' ae-button-paper--secondary'
+  endif
+  if style == 'muted'
+    assign button_class = button_class | append: ' ae-button-paper--muted'
+  endif
+%}
+{% if button_tag == 'button' %}
+  <button type="{{ button_type }}" class="{{ button_class }}{% if class %} {{ class }}{% endif %}" {% if disabled %}disabled{% endif %}>
+    {{ label | escape }}
+  </button>
+{% else %}
+  <a
+    {% if href != blank %}
+      href="{{ href }}"
+    {% else %}
+      role="link" aria-disabled="true"
+    {% endif %}
+    class="{{ button_class }}{% if class %} {{ class }}{% endif %}"
+  >
+    {{ label | escape }}
+  </a>
+{% endif %}

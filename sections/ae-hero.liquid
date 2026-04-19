@@ -1,0 +1,318 @@
+{% liquid
+  assign bundle_product = section.settings.bundle_product
+  if bundle_product == blank and section.settings.bundle_product_handle != blank
+    assign bundle_product = all_products[section.settings.bundle_product_handle]
+  endif
+%}
+
+{{ 'ae-homepage.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="ae-home ae-hero color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+  <div class="page-width ae-shell">
+    <div class="ae-hero__grid">
+      <div class="ae-hero__copy">
+        {% if section.settings.kicker != blank %}
+          <span class="ae-kicker">{{ section.settings.kicker | escape }}</span>
+        {% endif %}
+
+        <h1 class="ae-hero__headline {{ section.settings.heading_size }}">{{ section.settings.heading }}</h1>
+
+        {% if section.settings.subcopy != blank %}
+          <div class="ae-hero__subcopy rte">{{ section.settings.subcopy }}</div>
+        {% endif %}
+
+        <div class="ae-product-categories__meta">
+          {% render 'ae-price-badge',
+            product: bundle_product,
+            price_label: section.settings.bundle_price_label,
+            compare_label: section.settings.bundle_compare_label
+          %}
+          {% if section.settings.primary_chip != blank %}
+            {% render 'ae-proof-chip', text: section.settings.primary_chip %}
+          {% endif %}
+        </div>
+
+        <div class="ae-hero__actions">
+          {% render 'ae-product-form',
+            product: bundle_product,
+            product_handle: section.settings.bundle_product_handle,
+            section_id: section.id,
+            suffix: 'hero-bundle',
+            label: section.settings.primary_button_label,
+            fallback_note: 'Assign the Starter Bundle product in this section to enable the hero add-to-cart button.'
+          %}
+          {% if section.settings.secondary_button_label != blank %}
+            {% render 'ae-button-paper',
+              button_tag: 'a',
+              href: section.settings.secondary_button_link,
+              label: section.settings.secondary_button_label,
+              style: 'secondary'
+            %}
+          {% endif %}
+        </div>
+
+        {% if section.blocks.size > 0 %}
+          <div class="ae-proof-chips" role="list">
+            {% for block in section.blocks %}
+              <div role="listitem" {{ block.shopify_attributes }}>
+                {% render 'ae-proof-chip', text: block.settings.text %}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if section.settings.proof_line != blank %}
+          <p class="ae-hero__proof">{{ section.settings.proof_line }}</p>
+        {% endif %}
+      </div>
+
+      <div class="ae-hero__object">
+        <div class="ae-hero__stack">
+          <div class="ae-hero__sheet ae-hero__sheet--back"></div>
+          <div class="ae-hero__sheet ae-hero__sheet--mid"></div>
+          <div class="ae-hero__sheet ae-hero__sheet--front">
+            <span class="ae-hero__sheet-label">{{ section.settings.object_label | escape }}</span>
+            <div class="ae-hero__diagram">
+              <h2 class="ae-hero__sheet-title h2">{{ section.settings.object_heading }}</h2>
+              <div class="ae-hero__line">
+                <span>{{ section.settings.line_1_label | escape }}</span>
+                <span>{{ section.settings.line_1_text | escape }}</span>
+              </div>
+              <div class="ae-hero__line">
+                <span>{{ section.settings.line_2_label | escape }}</span>
+                <span>{{ section.settings.line_2_text | escape }}</span>
+              </div>
+              <div class="ae-hero__line">
+                <span>{{ section.settings.line_3_label | escape }}</span>
+                <span>{{ section.settings.line_3_text | escape }}</span>
+              </div>
+            </div>
+            {% if section.settings.command_text != blank %}
+              <code class="ae-hero__command">{{ section.settings.command_text }}</code>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "AE Hero",
+  "tag": "section",
+  "class": "section",
+  "blocks": [
+    {
+      "type": "proof_chip",
+      "name": "Proof chip",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Real Shopify cart"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "scheme-1", "label": "Scheme 1" },
+        { "value": "scheme-2", "label": "Scheme 2" },
+        { "value": "scheme-3", "label": "Scheme 3" },
+        { "value": "scheme-4", "label": "Scheme 4" },
+        { "value": "scheme-5", "label": "Scheme 5" }
+      ],
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Agentic Engines"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Stop chatting with AI. Install a working agent in one command. No engineering needed."
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Small" },
+        { "value": "h1", "label": "Medium" },
+        { "value": "h0", "label": "Large" }
+      ],
+      "default": "h0"
+    },
+    {
+      "type": "richtext",
+      "id": "subcopy",
+      "label": "Supporting copy",
+      "default": "<p>Choose the job. Install the system. Tune it to how you work.</p>"
+    },
+    {
+      "type": "product",
+      "id": "bundle_product",
+      "label": "Bundle product"
+    },
+    {
+      "type": "text",
+      "id": "bundle_product_handle",
+      "label": "Bundle product handle fallback",
+      "info": "Used if no product is selected in the editor.",
+      "default": "starter-bundle"
+    },
+    {
+      "type": "text",
+      "id": "bundle_price_label",
+      "label": "Bundle price fallback",
+      "default": "$25"
+    },
+    {
+      "type": "text",
+      "id": "bundle_compare_label",
+      "label": "Bundle compare price fallback",
+      "default": "$34"
+    },
+    {
+      "type": "text",
+      "id": "primary_chip",
+      "label": "Primary chip",
+      "default": "Bundle first"
+    },
+    {
+      "type": "text",
+      "id": "primary_button_label",
+      "label": "Primary button label",
+      "default": "Get the Starter Bundle - $25"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Secondary button label",
+      "default": "Browse Workflow Packs"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "text",
+      "id": "proof_line",
+      "label": "Proof line",
+      "default": "Built on Dawn, wired to Shopify products, and ready for merchant-side product assignment."
+    },
+    {
+      "type": "text",
+      "id": "object_label",
+      "label": "Hero object label",
+      "default": "Working Agent"
+    },
+    {
+      "type": "text",
+      "id": "object_heading",
+      "label": "Hero object heading",
+      "default": "A simple paper-stack system you can actually buy."
+    },
+    {
+      "type": "text",
+      "id": "line_1_label",
+      "label": "Line 1 label",
+      "default": "Install"
+    },
+    {
+      "type": "text",
+      "id": "line_1_text",
+      "label": "Line 1 text",
+      "default": "Baseplate ready in one command"
+    },
+    {
+      "type": "text",
+      "id": "line_2_label",
+      "label": "Line 2 label",
+      "default": "Choose"
+    },
+    {
+      "type": "text",
+      "id": "line_2_text",
+      "label": "Line 2 text",
+      "default": "Pick the Workflow Pack for the job"
+    },
+    {
+      "type": "text",
+      "id": "line_3_label",
+      "label": "Line 3 label",
+      "default": "Tune"
+    },
+    {
+      "type": "text",
+      "id": "line_3_text",
+      "label": "Line 3 text",
+      "default": "Shape voice, rules, and defaults"
+    },
+    {
+      "type": "text",
+      "id": "command_text",
+      "label": "Command text",
+      "default": "npx agentic-engines install starter-bundle"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "AE Hero",
+      "blocks": [
+        { "type": "proof_chip", "settings": { "text": "One command install" } },
+        { "type": "proof_chip", "settings": { "text": "Visible prompts and rules" } },
+        { "type": "proof_chip", "settings": { "text": "Real Shopify products" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

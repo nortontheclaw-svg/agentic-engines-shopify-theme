@@ -1,0 +1,190 @@
+{% liquid
+  assign bundle_product = section.settings.bundle_product
+  if bundle_product == blank and section.settings.bundle_product_handle != blank
+    assign bundle_product = all_products[section.settings.bundle_product_handle]
+  endif
+%}
+
+{{ 'ae-homepage.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="ae-home ae-final-cta color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+  <div class="page-width ae-shell">
+    <div class="ae-paper-card ae-final-cta__layout">
+      <div>
+        {% if section.settings.kicker != blank %}
+          <span class="ae-kicker">{{ section.settings.kicker | escape }}</span>
+        {% endif %}
+        <h2 class="ae-final-cta__headline {{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
+        {% if section.settings.supporting_copy != blank %}
+          <p class="ae-final-cta__support">{{ section.settings.supporting_copy }}</p>
+        {% endif %}
+
+        <div class="ae-product-categories__meta" style="margin-top: 1.6rem;">
+          {% render 'ae-price-badge',
+            product: bundle_product,
+            price_label: section.settings.bundle_price_label,
+            compare_label: section.settings.bundle_compare_label
+          %}
+          {% render 'ae-proof-chip', text: section.settings.value_chip %}
+        </div>
+
+        {% if section.settings.command_text != blank %}
+          <div style="margin-top: 1.6rem;">
+            <code class="ae-hero__command">{{ section.settings.command_text }}</code>
+          </div>
+        {% endif %}
+
+        <div class="ae-final-cta__actions" style="margin-top: 2rem;">
+          {% render 'ae-product-form',
+            product: bundle_product,
+            product_handle: section.settings.bundle_product_handle,
+            section_id: section.id,
+            suffix: 'final-bundle',
+            label: section.settings.primary_button_label,
+            fallback_note: 'Assign the Starter Bundle product in this section to enable the bundle add-to-cart button.'
+          %}
+          {% if section.settings.secondary_button_label != blank %}
+            {% render 'ae-button-paper',
+              button_tag: 'a',
+              href: section.settings.secondary_button_link,
+              label: section.settings.secondary_button_label,
+              style: 'secondary'
+            %}
+          {% endif %}
+        </div>
+
+        {% if section.settings.meta_line != blank %}
+          <p class="ae-final-cta__meta" style="margin-top: 1.2rem;">{{ section.settings.meta_line }}</p>
+        {% endif %}
+      </div>
+
+      <aside class="ae-final-cta__aside">
+        <strong class="h4">{{ section.settings.aside_heading }}</strong>
+        <ul class="ae-final-cta__items" role="list">
+          {% for block in section.blocks %}
+            <li role="listitem" {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+          {% endfor %}
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "AE Final CTA",
+  "tag": "section",
+  "class": "section",
+  "blocks": [
+    {
+      "type": "bundle_item",
+      "name": "Bundle item",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Install Pack" }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "scheme-1", "label": "Scheme 1" },
+        { "value": "scheme-2", "label": "Scheme 2" },
+        { "value": "scheme-3", "label": "Scheme 3" },
+        { "value": "scheme-4", "label": "Scheme 4" },
+        { "value": "scheme-5", "label": "Scheme 5" }
+      ],
+      "default": "scheme-1"
+    },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Easiest place to start" },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Start with the Starter Bundle and skip the piecemeal setup."
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h3", "label": "Small" },
+        { "value": "h2", "label": "Medium" },
+        { "value": "h1", "label": "Large" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "textarea",
+      "id": "supporting_copy",
+      "label": "Supporting copy",
+      "default": "You get the baseplate, one Workflow Pack path, and the tuning layer in the cleanest buy on the page."
+    },
+    { "type": "product", "id": "bundle_product", "label": "Bundle product" },
+    { "type": "text", "id": "bundle_product_handle", "label": "Bundle product handle fallback", "default": "starter-bundle" },
+    { "type": "text", "id": "bundle_price_label", "label": "Bundle price fallback", "default": "$25" },
+    { "type": "text", "id": "bundle_compare_label", "label": "Bundle compare price fallback", "default": "$34" },
+    { "type": "text", "id": "value_chip", "label": "Value chip", "default": "Save $9 vs buying separately" },
+    { "type": "text", "id": "command_text", "label": "Command text", "default": "npx agentic-engines install starter-bundle" },
+    { "type": "text", "id": "primary_button_label", "label": "Primary button label", "default": "Get the Starter Bundle - $25" },
+    { "type": "text", "id": "secondary_button_label", "label": "Secondary button label", "default": "Browse Workflow Packs" },
+    { "type": "url", "id": "secondary_button_link", "label": "Secondary button link" },
+    {
+      "type": "text",
+      "id": "meta_line",
+      "label": "Meta line",
+      "default": "Merchant handoff: connect real products, confirm pricing, and publish."
+    },
+    { "type": "text", "id": "aside_heading", "label": "Aside heading", "default": "Bundle includes" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    }
+  ],
+  "presets": [
+    {
+      "name": "AE Final CTA",
+      "blocks": [
+        { "type": "bundle_item", "settings": { "text": "Install Pack / Baseplate" } },
+        { "type": "bundle_item", "settings": { "text": "Workflow Pack of choice" } },
+        { "type": "bundle_item", "settings": { "text": "Tuning Kit" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

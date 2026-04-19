@@ -1,0 +1,54 @@
+{% liquid
+  assign chosen_product = product
+  if chosen_product == blank and product_handle != blank
+    assign chosen_product = all_products[product_handle]
+  endif
+
+  assign button_label = label | default: 'Add to cart'
+  assign product_form_id = 'ae-product-form-' | append: section_id | append: '-' | append: suffix
+%}
+<div class="ae-product-form">
+  {% if chosen_product != blank %}
+    <product-form class="product-form" data-section-id="{{ section_id }}">
+      <div class="product-form__error-message-wrapper" role="alert" hidden>
+        <span class="svg-wrapper">{{- 'icon-error.svg' | inline_asset_content -}}</span>
+        <span class="product-form__error-message"></span>
+      </div>
+      {%- form 'product',
+        chosen_product,
+        id: product_form_id,
+        class: 'form',
+        novalidate: 'novalidate',
+        data-type: 'add-to-cart-form'
+      -%}
+        <input
+          type="hidden"
+          name="id"
+          value="{{ chosen_product.selected_or_first_available_variant.id }}"
+          class="product-variant-id"
+          {% if chosen_product.selected_or_first_available_variant.available == false %}disabled{% endif %}
+        >
+        <div class="product-form__buttons">
+          <button
+            type="submit"
+            name="add"
+            class="ae-button-paper"
+            {% if chosen_product.selected_or_first_available_variant.available == false %}disabled{% endif %}
+          >
+            <span>
+              {% if chosen_product.selected_or_first_available_variant.available %}
+                {{ button_label | escape }}
+              {% else %}
+                {{ 'products.product.sold_out' | t }}
+              {% endif %}
+            </span>
+            {%- render 'loading-spinner' -%}
+          </button>
+        </div>
+      {%- endform -%}
+    </product-form>
+  {% else %}
+    {% render 'ae-button-paper', button_tag: 'a', label: button_label, style: 'muted' %}
+    <p class="ae-fallback-note">{{ fallback_note | default: 'Assign a Shopify product in the section settings.' }}</p>
+  {% endif %}
+</div>

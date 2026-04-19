@@ -1,0 +1,330 @@
+{% liquid
+  assign install_product = section.settings.install_product
+  if install_product == blank and section.settings.install_product_handle != blank
+    assign install_product = all_products[section.settings.install_product_handle]
+  endif
+
+  assign tuning_product = section.settings.tuning_product
+  if tuning_product == blank and section.settings.tuning_product_handle != blank
+    assign tuning_product = all_products[section.settings.tuning_product_handle]
+  endif
+%}
+
+{{ 'ae-homepage.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'ae-product-categories.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  class="ae-home ae-product-categories color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  data-ae-workflow-section
+  id="{{ section.settings.section_id | default: 'workflow-packs' }}"
+>
+  <div class="page-width ae-shell">
+    <div class="ae-section-heading">
+      {% if section.settings.kicker != blank %}
+        <span class="ae-kicker">{{ section.settings.kicker | escape }}</span>
+      {% endif %}
+      <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
+      {% if section.settings.subcopy != blank %}
+        <p>{{ section.settings.subcopy }}</p>
+      {% endif %}
+    </div>
+
+    <div class="ae-product-categories__grid">
+      <article class="ae-paper-card ae-product-categories__card">
+        <p class="ae-product-categories__eyebrow">{{ section.settings.install_positioning | escape }}</p>
+        <h3>{{ section.settings.install_heading }}</h3>
+        <p>{{ section.settings.install_copy }}</p>
+        <div class="ae-product-categories__meta">
+          {% render 'ae-price-badge',
+            product: install_product,
+            price_label: section.settings.install_price_label,
+            compare_label: section.settings.install_compare_label
+          %}
+          {% render 'ae-proof-chip', text: section.settings.install_chip %}
+        </div>
+        <div class="ae-mini-points" role="list">
+          {% if section.settings.install_point_1 != blank %}
+            <span class="ae-mini-point" role="listitem">{{ section.settings.install_point_1 }}</span>
+          {% endif %}
+          {% if section.settings.install_point_2 != blank %}
+            <span class="ae-mini-point" role="listitem">{{ section.settings.install_point_2 }}</span>
+          {% endif %}
+        </div>
+        {% render 'ae-product-form',
+          product: install_product,
+          product_handle: section.settings.install_product_handle,
+          section_id: section.id,
+          suffix: 'install-pack',
+          label: section.settings.install_button_label,
+          fallback_note: 'Assign the Install Pack product in this section to enable this add-to-cart button.'
+        %}
+      </article>
+
+      <article class="ae-paper-card ae-product-categories__card">
+        <p class="ae-product-categories__eyebrow">{{ section.settings.workflow_positioning | escape }}</p>
+        <h3>{{ section.settings.workflow_heading }}</h3>
+        <p>{{ section.settings.workflow_copy }}</p>
+
+        <div class="ae-workflow-switcher" role="tablist" aria-label="{{ section.settings.workflow_heading | escape }}">
+          {% for block in section.blocks %}
+            <button
+              type="button"
+              class="ae-workflow-switcher__button"
+              role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              data-ae-workflow-tab="workflow-{{ block.id }}"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.tab_label | default: block.settings.title | escape }}
+            </button>
+          {% endfor %}
+        </div>
+
+        {% for block in section.blocks %}
+          {% liquid
+            assign workflow_product = block.settings.product
+            if workflow_product == blank and block.settings.product_handle != blank
+              assign workflow_product = all_products[block.settings.product_handle]
+            endif
+          %}
+          <div
+            class="ae-workflow-panel{% if forloop.first %} is-active{% endif %}"
+            role="tabpanel"
+            data-ae-workflow-panel="workflow-{{ block.id }}"
+          >
+            {% render 'ae-workflow-pack-card', block: block, product: workflow_product, section: section %}
+          </div>
+        {% endfor %}
+      </article>
+
+      <article class="ae-paper-card ae-product-categories__card">
+        <p class="ae-product-categories__eyebrow">{{ section.settings.tuning_positioning | escape }}</p>
+        <h3>{{ section.settings.tuning_heading }}</h3>
+        <p>{{ section.settings.tuning_copy }}</p>
+        <div class="ae-product-categories__meta">
+          {% render 'ae-price-badge',
+            product: tuning_product,
+            price_label: section.settings.tuning_price_label,
+            compare_label: section.settings.tuning_compare_label
+          %}
+          {% render 'ae-proof-chip', text: section.settings.tuning_chip %}
+        </div>
+        <div class="ae-mini-points" role="list">
+          {% if section.settings.tuning_point_1 != blank %}
+            <span class="ae-mini-point" role="listitem">{{ section.settings.tuning_point_1 }}</span>
+          {% endif %}
+          {% if section.settings.tuning_point_2 != blank %}
+            <span class="ae-mini-point" role="listitem">{{ section.settings.tuning_point_2 }}</span>
+          {% endif %}
+        </div>
+        {% render 'ae-product-form',
+          product: tuning_product,
+          product_handle: section.settings.tuning_product_handle,
+          section_id: section.id,
+          suffix: 'tuning-kit',
+          label: section.settings.tuning_button_label,
+          fallback_note: 'Assign the Tuning Kit product in this section to enable this add-to-cart button.'
+        %}
+      </article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "AE Product Categories",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "workflow_pack",
+      "name": "Workflow Pack",
+      "settings": [
+        { "type": "text", "id": "tab_label", "label": "Tab label", "default": "Chief of Staff" },
+        { "type": "text", "id": "positioning", "label": "Positioning", "default": "The build" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Chief of Staff Workflow Pack" },
+        { "type": "textarea", "id": "summary", "label": "Summary", "default": "Keeps plans moving, meetings lighter, and follow-through visible." },
+        { "type": "text", "id": "outcome_chip", "label": "Outcome chip", "default": "Weekly operating rhythm" },
+        { "type": "text", "id": "bullet_1", "label": "Bullet 1", "default": "Turns loose notes into briefs, actions, and next steps." },
+        { "type": "text", "id": "bullet_2", "label": "Bullet 2", "default": "Gives you a repeatable rhythm instead of a blank prompt box." },
+        { "type": "text", "id": "bullet_3", "label": "Bullet 3", "default": "Keeps outputs close to approval-ready." },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "product_handle", "label": "Product handle fallback", "default": "chief-of-staff-workflow-pack" },
+        { "type": "text", "id": "price_label", "label": "Price fallback", "default": "$15" },
+        { "type": "text", "id": "compare_price_label", "label": "Compare price fallback" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Add selected pack" }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "scheme-1", "label": "Scheme 1" },
+        { "value": "scheme-2", "label": "Scheme 2" },
+        { "value": "scheme-3", "label": "Scheme 3" },
+        { "value": "scheme-4", "label": "Scheme 4" },
+        { "value": "scheme-5", "label": "Scheme 5" }
+      ],
+      "default": "scheme-1"
+    },
+    { "type": "text", "id": "section_id", "label": "Section anchor id", "default": "workflow-packs" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Choose the category" },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Three clean ways to get a working agent into your day."
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h3", "label": "Small" },
+        { "value": "h2", "label": "Medium" },
+        { "value": "h1", "label": "Large" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "textarea",
+      "id": "subcopy",
+      "label": "Supporting copy",
+      "default": "Start with the baseplate, choose the job, then tune the edges. Workflow Packs stay front and center because they decide what the system does for you."
+    },
+
+    { "type": "header", "content": "Install Pack" },
+    { "type": "text", "id": "install_positioning", "label": "Positioning", "default": "The baseplate" },
+    { "type": "text", "id": "install_heading", "label": "Heading", "default": "Install Pack" },
+    {
+      "type": "textarea",
+      "id": "install_copy",
+      "label": "Copy",
+      "default": "One command gets the system ready. It removes setup friction and makes the next step easier."
+    },
+    { "type": "text", "id": "install_chip", "label": "Chip", "default": "One command setup" },
+    { "type": "text", "id": "install_point_1", "label": "Point 1", "default": "Ready fast" },
+    { "type": "text", "id": "install_point_2", "label": "Point 2", "default": "Less setup drag" },
+    { "type": "product", "id": "install_product", "label": "Product" },
+    { "type": "text", "id": "install_product_handle", "label": "Product handle fallback", "default": "install-kit-baseplate" },
+    { "type": "text", "id": "install_price_label", "label": "Price fallback", "default": "$9" },
+    { "type": "text", "id": "install_compare_label", "label": "Compare price fallback" },
+    { "type": "text", "id": "install_button_label", "label": "Button label", "default": "Add Install Pack" },
+
+    { "type": "header", "content": "Workflow Packs" },
+    { "type": "text", "id": "workflow_positioning", "label": "Positioning", "default": "The build" },
+    { "type": "text", "id": "workflow_heading", "label": "Heading", "default": "Workflow Packs" },
+    {
+      "type": "textarea",
+      "id": "workflow_copy",
+      "label": "Copy",
+      "default": "Choose the job you want AI to do. Switch packs inside one product area without leaving the page."
+    },
+
+    { "type": "header", "content": "Tuning Kit" },
+    { "type": "text", "id": "tuning_positioning", "label": "Positioning", "default": "The custom pieces" },
+    { "type": "text", "id": "tuning_heading", "label": "Heading", "default": "Tuning Kit" },
+    {
+      "type": "textarea",
+      "id": "tuning_copy",
+      "label": "Copy",
+      "default": "Shapes the outputs, voice, rules, and defaults so the workflow feels more like you."
+    },
+    { "type": "text", "id": "tuning_chip", "label": "Chip", "default": "Make it yours" },
+    { "type": "text", "id": "tuning_point_1", "label": "Point 1", "default": "Voice and rules" },
+    { "type": "text", "id": "tuning_point_2", "label": "Point 2", "default": "Fits your defaults" },
+    { "type": "product", "id": "tuning_product", "label": "Product" },
+    { "type": "text", "id": "tuning_product_handle", "label": "Product handle fallback", "default": "tuning-kit" },
+    { "type": "text", "id": "tuning_price_label", "label": "Price fallback", "default": "$10" },
+    { "type": "text", "id": "tuning_compare_label", "label": "Compare price fallback" },
+    { "type": "text", "id": "tuning_button_label", "label": "Button label", "default": "Add Tuning Kit" },
+
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "AE Product Categories",
+      "blocks": [
+        {
+          "type": "workflow_pack",
+          "settings": {
+            "tab_label": "Chief of Staff",
+            "title": "Chief of Staff Workflow Pack",
+            "summary": "Keeps plans moving, meetings lighter, and follow-through visible.",
+            "outcome_chip": "Weekly operating rhythm",
+            "bullet_1": "Turns loose notes into briefs, actions, and next steps.",
+            "bullet_2": "Gives you a repeatable rhythm instead of a blank prompt box.",
+            "bullet_3": "Keeps outputs close to approval-ready.",
+            "product_handle": "chief-of-staff-workflow-pack"
+          }
+        },
+        {
+          "type": "workflow_pack",
+          "settings": {
+            "tab_label": "Thought Leadership",
+            "title": "Thought Leadership Workflow Pack",
+            "summary": "Builds a steady writing rhythm from notes, angles, and rough ideas.",
+            "outcome_chip": "Repeatable publish flow",
+            "bullet_1": "Pulls drafts, outlines, and talking points into one process.",
+            "bullet_2": "Helps you keep a clear voice without rewriting from scratch.",
+            "bullet_3": "Makes shipping simple enough to do again next week.",
+            "product_handle": "thought-leadership-workflow-pack"
+          }
+        },
+        {
+          "type": "workflow_pack",
+          "settings": {
+            "tab_label": "Solo Operator",
+            "title": "Solo Operator Workflow Pack",
+            "summary": "Turns scattered admin and planning work into a lighter daily loop.",
+            "outcome_chip": "Daily operating support",
+            "bullet_1": "Keeps decisions, next actions, and follow-up in one rhythm.",
+            "bullet_2": "Reduces context switching across the small jobs that pile up.",
+            "bullet_3": "Makes AI feel like support, not another task to manage.",
+            "product_handle": "solo-operator-workflow-pack"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

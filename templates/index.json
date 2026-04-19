@@ -1,210 +1,259 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "ae_hero": {
+      "type": "ae-hero",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "proof_chip_1": {
+          "type": "proof_chip",
           "settings": {
-            "heading": "Image banner",
-            "heading_size": "h0"
+            "text": "One command install"
           }
         },
-        "text": {
-          "type": "text",
+        "proof_chip_2": {
+          "type": "proof_chip",
           "settings": {
-            "text": "Give customers details about the banner image(s) or content on the template.",
-            "text_style": "body"
+            "text": "Visible prompts and rules"
           }
         },
-        "button": {
-          "type": "buttons",
+        "proof_chip_3": {
+          "type": "proof_chip",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "text": "Real Shopify cart"
           }
         }
       },
       "block_order": [
-        "heading",
-        "text",
-        "button"
-      ],
-      "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
-      }
-    },
-    "rich_text": {
-      "type": "rich-text",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Talk about your brand",
-            "heading_size": "h1"
-          }
-        },
-        "text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.<\/p>"
-          }
-        }
-      },
-      "block_order": [
-        "heading",
-        "text"
+        "proof_chip_1",
+        "proof_chip_2",
+        "proof_chip_3"
       ],
       "settings": {
         "color_scheme": "scheme-1",
-        "full_width": true,
-        "padding_top": 40,
-        "padding_bottom": 0
+        "kicker": "Agentic Engines",
+        "heading": "Stop chatting with AI. Install a working agent in one command. No engineering needed.",
+        "heading_size": "h0",
+        "subcopy": "<p>Choose the job. Install the system. Tune it to how you work.</p>",
+        "bundle_product": "",
+        "bundle_product_handle": "starter-bundle",
+        "bundle_price_label": "$25",
+        "bundle_compare_label": "$34",
+        "primary_chip": "Bundle first",
+        "primary_button_label": "Get the Starter Bundle - $25",
+        "secondary_button_label": "Browse Workflow Packs",
+        "secondary_button_link": "#workflow-packs",
+        "proof_line": "Built on Dawn, wired to Shopify products, and ready for merchant-side product assignment.",
+        "object_label": "Working Agent",
+        "object_heading": "A simple paper-stack system you can actually buy.",
+        "line_1_label": "Install",
+        "line_1_text": "Baseplate ready in one command",
+        "line_2_label": "Choose",
+        "line_2_text": "Pick the Workflow Pack for the job",
+        "line_3_label": "Tune",
+        "line_3_text": "Shape voice, rules, and defaults",
+        "command_text": "npx agentic-engines install starter-bundle",
+        "padding_top": 72,
+        "padding_bottom": 56
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "show_view_all": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "columns_mobile": "2",
-        "padding_top": 28,
-        "padding_bottom": 36
-      }
-    },
-    "collage": {
-      "type": "collage",
+    "ae_product_categories": {
+      "type": "ae-product-categories",
       "blocks": {
-        "collection-0": {
-          "type": "collection",
+        "workflow_pack_1": {
+          "type": "workflow_pack",
           "settings": {
-            "collection": ""
-          }
-        },
-        "product": {
-          "type": "product",
-          "settings": {
+            "tab_label": "Chief of Staff",
+            "positioning": "The build",
+            "title": "Chief of Staff Workflow Pack",
+            "summary": "Keeps plans moving, meetings lighter, and follow-through visible.",
+            "outcome_chip": "Weekly operating rhythm",
+            "bullet_1": "Turns loose notes into briefs, actions, and next steps.",
+            "bullet_2": "Gives you a repeatable rhythm instead of a blank prompt box.",
+            "bullet_3": "Keeps outputs close to approval-ready.",
             "product": "",
-            "second_image": false
+            "product_handle": "chief-of-staff-workflow-pack",
+            "price_label": "$15",
+            "compare_price_label": "",
+            "button_label": "Add selected pack"
           }
         },
-        "collection-1": {
-          "type": "collection",
+        "workflow_pack_2": {
+          "type": "workflow_pack",
           "settings": {
-            "collection": ""
+            "tab_label": "Thought Leadership",
+            "positioning": "The build",
+            "title": "Thought Leadership Workflow Pack",
+            "summary": "Builds a steady writing rhythm from notes, angles, and rough ideas.",
+            "outcome_chip": "Repeatable publish flow",
+            "bullet_1": "Pulls drafts, outlines, and talking points into one process.",
+            "bullet_2": "Helps you keep a clear voice without rewriting from scratch.",
+            "bullet_3": "Makes shipping simple enough to do again next week.",
+            "product": "",
+            "product_handle": "thought-leadership-workflow-pack",
+            "price_label": "$15",
+            "compare_price_label": "",
+            "button_label": "Add selected pack"
+          }
+        },
+        "workflow_pack_3": {
+          "type": "workflow_pack",
+          "settings": {
+            "tab_label": "Solo Operator",
+            "positioning": "The build",
+            "title": "Solo Operator Workflow Pack",
+            "summary": "Turns scattered admin and planning work into a lighter daily loop.",
+            "outcome_chip": "Daily operating support",
+            "bullet_1": "Keeps decisions, next actions, and follow-up in one rhythm.",
+            "bullet_2": "Reduces context switching across the small jobs that pile up.",
+            "bullet_3": "Makes AI feel like support, not another task to manage.",
+            "product": "",
+            "product_handle": "solo-operator-workflow-pack",
+            "price_label": "$15",
+            "compare_price_label": "",
+            "button_label": "Add selected pack"
           }
         }
       },
       "block_order": [
-        "collection-0",
-        "product",
-        "collection-1"
+        "workflow_pack_1",
+        "workflow_pack_2",
+        "workflow_pack_3"
       ],
       "settings": {
-        "heading": "Multimedia collage",
+        "color_scheme": "scheme-1",
+        "section_id": "workflow-packs",
+        "kicker": "Choose the category",
+        "heading": "Three clean ways to get a working agent into your day.",
         "heading_size": "h2",
-        "desktop_layout": "left",
-        "mobile_layout": "collage",
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "subcopy": "Start with the baseplate, choose the job, then tune the edges. Workflow Packs stay front and center because they decide what the system does for you.",
+        "install_positioning": "The baseplate",
+        "install_heading": "Install Pack",
+        "install_copy": "One command gets the system ready. It removes setup friction and makes the next step easier.",
+        "install_chip": "One command setup",
+        "install_point_1": "Ready fast",
+        "install_point_2": "Less setup drag",
+        "install_product": "",
+        "install_product_handle": "install-kit-baseplate",
+        "install_price_label": "$9",
+        "install_compare_label": "",
+        "install_button_label": "Add Install Pack",
+        "workflow_positioning": "The build",
+        "workflow_heading": "Workflow Packs",
+        "workflow_copy": "Choose the job you want AI to do. Switch packs inside one product area without leaving the page.",
+        "tuning_positioning": "The custom pieces",
+        "tuning_heading": "Tuning Kit",
+        "tuning_copy": "Shapes the outputs, voice, rules, and defaults so the workflow feels more like you.",
+        "tuning_chip": "Make it yours",
+        "tuning_point_1": "Voice and rules",
+        "tuning_point_2": "Fits your defaults",
+        "tuning_product": "",
+        "tuning_product_handle": "tuning-kit",
+        "tuning_price_label": "$10",
+        "tuning_compare_label": "",
+        "tuning_button_label": "Add Tuning Kit",
+        "padding_top": 24,
+        "padding_bottom": 56
       }
     },
-    "video": {
-      "type": "video",
-      "settings": {
-        "heading": "",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "heading_size": "h1",
-        "description": "",
-        "full_width": false,
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "multicolumn": {
-      "type": "multicolumn",
+    "ae_reassurance_strip": {
+      "type": "ae-reassurance-strip",
       "blocks": {
-        "column1": {
-          "type": "column",
+        "item_1": {
+          "type": "item",
           "settings": {
-            "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
-            "link_label": "",
-            "link": ""
+            "title": "Install",
+            "text": "Start from a ready baseplate."
           }
         },
-        "column2": {
-          "type": "column",
+        "item_2": {
+          "type": "item",
           "settings": {
-            "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
-            "link_label": "",
-            "link": ""
+            "title": "Choose",
+            "text": "Pick the Workflow Pack for the job."
           }
         },
-        "column3": {
-          "type": "column",
+        "item_3": {
+          "type": "item",
           "settings": {
-            "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
-            "link_label": "",
-            "link": ""
+            "title": "Tune",
+            "text": "Adjust voice, rules, and defaults."
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "title": "Approve",
+            "text": "Keep the work visible before you run it."
           }
         }
       },
       "block_order": [
-        "column1",
-        "column2",
-        "column3"
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
       ],
       "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "third",
-        "image_ratio": "adapt",
-        "columns_desktop": 3,
-        "column_alignment": "center",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "swipe_on_mobile": false,
         "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "kicker": "Simple by design",
+        "heading": "Read. Draft. Approve. Run.",
+        "heading_size": "h3",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "ae_final_cta": {
+      "type": "ae-final-cta",
+      "blocks": {
+        "bundle_item_1": {
+          "type": "bundle_item",
+          "settings": {
+            "text": "Install Pack / Baseplate"
+          }
+        },
+        "bundle_item_2": {
+          "type": "bundle_item",
+          "settings": {
+            "text": "Workflow Pack of choice"
+          }
+        },
+        "bundle_item_3": {
+          "type": "bundle_item",
+          "settings": {
+            "text": "Tuning Kit"
+          }
+        }
+      },
+      "block_order": [
+        "bundle_item_1",
+        "bundle_item_2",
+        "bundle_item_3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "kicker": "Easiest place to start",
+        "heading": "Start with the Starter Bundle and skip the piecemeal setup.",
+        "heading_size": "h2",
+        "supporting_copy": "You get the baseplate, one Workflow Pack path, and the tuning layer in the cleanest buy on the page.",
+        "bundle_product": "",
+        "bundle_product_handle": "starter-bundle",
+        "bundle_price_label": "$25",
+        "bundle_compare_label": "$34",
+        "value_chip": "Save $9 vs buying separately",
+        "command_text": "npx agentic-engines install starter-bundle",
+        "primary_button_label": "Get the Starter Bundle - $25",
+        "secondary_button_label": "Browse Workflow Packs",
+        "secondary_button_link": "#workflow-packs",
+        "meta_line": "Merchant handoff: connect real products, confirm pricing, and publish.",
+        "aside_heading": "Bundle includes",
+        "padding_top": 0,
+        "padding_bottom": 72
       }
     }
   },
   "order": [
-    "image_banner",
-    "rich_text",
-    "featured_collection",
-    "collage",
-    "video",
-    "multicolumn"
+    "ae_hero",
+    "ae_product_categories",
+    "ae_reassurance_strip",
+    "ae_final_cta"
   ]
 }

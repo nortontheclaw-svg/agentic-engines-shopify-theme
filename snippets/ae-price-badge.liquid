@@ -1,0 +1,19 @@
+{% liquid
+  assign price_label = price_label
+  if product != blank and product.price
+    assign price_label = product.price | money
+  endif
+
+  assign compare_label = compare_label
+  if product != blank and product.compare_at_price > product.price
+    assign compare_label = product.compare_at_price | money
+  endif
+%}
+{% if price_label != blank %}
+  <span class="ae-price-badge">
+    <span>{{ price_label }}</span>
+    {% if compare_label != blank %}
+      <span class="ae-price-badge__compare">{{ compare_label }}</span>
+    {% endif %}
+  </span>
+{% endif %}
